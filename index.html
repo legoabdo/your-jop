@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باحث الوظائف الذكي | LinkedIn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: left 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-left: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .transition-all {
+            transition: all 0.3s ease-in-out;
+        }
+        .loader {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8">
+        
+        <!-- رأس التطبيق -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white">ابحث عن وظيفتك القادمة بذكاء</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">استخدم الذكاء الاصطناعي لتحسين بحثك والعثور على فرص مثالية لك.</p>
+        </div>
+
+        <!-- نموذج البحث -->
+        <form id="jobSearchForm" class="space-y-6">
+            <!-- حقل المسمى الوظيفي مع مساعد الذكاء الاصطناعي -->
+            <div>
+                <label for="keywords" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">المسمى الوظيفي أو المهارة</label>
+                <div class="relative">
+                    <input type="text" id="keywords" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 pl-12 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="مثال: مصور، مبرمج مواقع" required>
+                    <button type="button" id="aiEnhanceBtn" title="تحسين بالذكاء الاصطناعي" class="absolute top-1/2 left-3 -translate-y-1/2 text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M15 4.5l5 5M15 9.5l5-5M10 2l-1 1 4 4 1-1-4-4zM5 7l-1 1 4 4 1-1-4-4zM2 12l4 4M22 12l-4 4M12 22l1-1-4-4-1 1 4 4zM19 17l1-1-4-4-1 1 4 4z"/></svg>
+                    </button>
+                    <div id="aiLoader" class="hidden absolute top-1/2 left-3.5 -translate-y-1/2">
+                        <div class="loader"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- حقول الفلاتر الأخرى -->
+                <div>
+                    <label for="jobType" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">نوع الوظيفة</label>
+                    <select id="jobType" class="form-select bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                        <option value="">الكل</option><option value="F">دوام كامل</option><option value="P">دوام جزئي</option><option value="C">عقد</option><option value="T">مؤقت</option><option value="I">تدريب</option><option value="V">متطوع</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="experienceLevel" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">مستوى الخبرة</label>
+                    <select id="experienceLevel" class="form-select bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                        <option value="">الكل</option><option value="1">تدريب</option><option value="2">مبتدئ</option><option value="3">مساعد</option><option value="4">متوسط - خبير</option><option value="5">مدير</option><option value="6">تنفيذي</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="workType" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">طريقة العمل</label>
+                    <select id="workType" class="form-select bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                        <option value="1">في مقر الشركة</option><option value="2">عن بعد</option><option value="3">هجين</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="datePosted" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">تاريخ النشر</label>
+                    <select id="datePosted" class="form-select bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                        <option value="">في أي وقت</option><option value="r86400">آخر 24 ساعة</option><option value="r604800">آخر أسبوع</option><option value="r2592000">آخر شهر</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- حاوية حقول الموقع -->
+            <div id="locationNameContainer" class="transition-all">
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- قائمة اختيار الدولة -->
+                    <div>
+                        <label for="countryName" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">الدولة</label>
+                        <select id="countryName" class="form-select bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" required>
+                            <option value="" disabled selected>اختر دولة...</option>
+                            <option value="مصر">مصر</option><option value="السعودية">المملكة العربية السعودية</option><option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option><option value="قطر">قطر</option><option value="الكويت">الكويت</option><option value="الأردن">الأردن</option><option value="عمان">عمان</option><option value="البحرين">البحرين</option><option value="لبنان">لبنان</option><option value="العراق">العراق</option>
+                        </select>
+                    </div>
+                    <!-- حقل المحافظة/المدينة مع الترجمة التلقائية -->
+                    <div>
+                        <label for="cityName" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">المحافظة / المدينة (اختياري)</label>
+                        <input type="text" id="cityName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="مثال: القاهرة">
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر البحث -->
+            <div>
+                <button type="submit" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-base px-5 py-3.5 text-center dark:bg-blue-500 dark:hover:bg-blue-600 dark:focus:ring-blue-800 transition-colors duration-300 flex items-center justify-center">
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <span>بحث في LinkedIn</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // --- ضع مفتاح API الخاص بك هنا في مكان واحد فقط ---
+        const apiKey = "AIzaSyC-s2Y8ryPNzuP1XrV0YWKvoTzqYjC7ox8"; // <--- ضع المفتاح هنا
+
+        // --- تهيئة العناصر ---
+        const aiEnhanceBtn = document.getElementById('aiEnhanceBtn');
+        const keywordsInput = document.getElementById('keywords');
+        const aiLoader = document.getElementById('aiLoader');
+        const workTypeSelect = document.getElementById('workType');
+        const locationNameContainer = document.getElementById('locationNameContainer');
+        const countryNameSelect = document.getElementById('countryName');
+        const cityNameInput = document.getElementById('cityName');
+        const jobSearchForm = document.getElementById('jobSearchForm');
+        
+        // --- قاموس ترجمة الدول ---
+        const countryMap = { 'مصر': 'Egypt', 'السعودية': 'Saudi Arabia', 'الإمارات العربية المتحدة': 'United Arab Emirates', 'قطر': 'Qatar', 'الكويت': 'Kuwait', 'الأردن': 'Jordan', 'عمان': 'Oman', 'البحرين': 'Bahrain', 'لبنان': 'Lebanon', 'العراق': 'Iraq' };
+        const cityTranslationCache = new Map();
+
+        // --- وظيفة إظهار/إخفاء حقل الموقع ---
+        function updateLocationVisibility() {
+            const selectedType = workTypeSelect.value;
+            if (selectedType === '2') {
+                locationNameContainer.style.maxHeight = '0'; locationNameContainer.style.opacity = '0'; locationNameContainer.style.marginTop = '0'; locationNameContainer.style.overflow = 'hidden'; countryNameSelect.required = false;
+            } else {
+                locationNameContainer.style.maxHeight = '150px'; locationNameContainer.style.opacity = '1'; locationNameContainer.style.marginTop = '1.5rem'; countryNameSelect.required = true;
+            }
+        }
+        
+        workTypeSelect.addEventListener('change', updateLocationVisibility);
+        document.addEventListener('DOMContentLoaded', updateLocationVisibility);
+
+        // --- وظيفة استدعاء Gemini API مع محاولات إعادة الاتصال ---
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status >= 400 && response.status < 500) throw new Error(`Client Error: ${response.status}`);
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+            }
+        }
+        
+        // --- وظيفة تحسين المسمى الوظيفي بالذكاء الاصطناعي ---
+        aiEnhanceBtn.addEventListener('click', async () => {
+            const userInput = keywordsInput.value.trim();
+            if (!userInput) return;
+            aiEnhanceBtn.classList.add('hidden'); aiLoader.classList.remove('hidden');
+            const prompt = `Convert the following job description "${userInput}" into a professional, standard, and internationally recognized job title suitable for a LinkedIn search. Provide ONLY the most common job title in 1 to 3 words. Example: 'مصور' -> 'Photographer'.`;
+            try {
+                const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const response = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                const result = await response.json();
+                if (result.candidates?.[0]?.content?.parts?.[0]) {
+                    keywordsInput.value = result.candidates[0].content.parts[0].text.trim();
+                }
+            } catch (error) { console.error('Error calling Gemini API for job title:', error); } 
+            finally { aiLoader.classList.add('hidden'); aiEnhanceBtn.classList.remove('hidden'); }
+        });
+
+        // --- وظيفة ترجمة اسم المدينة تلقائياً ---
+        async function translateCity(arabicCity) {
+            if (!arabicCity) return null;
+            if (cityTranslationCache.has(arabicCity)) return cityTranslationCache.get(arabicCity);
+            const prompt = `You are a geography expert. A user has entered a city or governorate name in Arabic: "${arabicCity}". Provide the most common and standard English name for this location. Provide ONLY the English name as a response. Example: 'القاهرة' -> 'Cairo'.`;
+            try {
+                const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const response = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                const result = await response.json();
+                if (result.candidates?.[0]?.content?.parts?.[0]) {
+                    const englishCity = result.candidates[0].content.parts[0].text.trim();
+                    cityTranslationCache.set(arabicCity, englishCity);
+                    return englishCity;
+                }
+                return null;
+            } catch (error) { console.error('Error translating city:', error); return null; }
+        }
+        cityNameInput.addEventListener('blur', async (event) => {
+            const arabicCity = event.target.value.trim();
+            const englishCity = await translateCity(arabicCity);
+            if (englishCity) { event.target.dataset.englishName = englishCity; }
+        });
+
+        // --- وظيفة البحث الرئيسية ---
+        jobSearchForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const keywords = keywordsInput.value;
+            const jobType = document.getElementById('jobType').value;
+            const experienceLevel = document.getElementById('experienceLevel').value;
+            const workType = document.getElementById('workType').value;
+            const datePosted = document.getElementById('datePosted').value;
+            const arabicCountryName = countryNameSelect.value;
+            const arabicCityName = cityNameInput.value.trim();
+
+            const baseURL = 'https://www.linkedin.com/jobs/search/';
+            let queryParts = [];
+
+            if (keywords) queryParts.push(`keywords=${encodeURIComponent(keywords)}`);
+
+            if (workType !== '2' && arabicCountryName) {
+                const englishCountryName = countryMap[arabicCountryName] || arabicCountryName;
+                let locationString = englishCountryName;
+                
+                let englishCityName = cityNameInput.dataset.englishName;
+                if (arabicCityName && !englishCityName) {
+                    englishCityName = await translateCity(arabicCityName);
+                }
+                
+                if (englishCityName) {
+                    locationString = `${englishCityName}, ${englishCountryName}`;
+                }
+                
+                queryParts.push(`location=${encodeURIComponent(locationString)}`);
+            }
+            
+            if (jobType) queryParts.push(`f_JT=${jobType}`);
+            if (experienceLevel) queryParts.push(`f_E=${experienceLevel}`);
+            if (workType) queryParts.push(`f_WT=${workType}`);
+            if (datePosted) queryParts.push(`f_TPR=${datePosted}`);
+
+            const finalURL = `${baseURL}?${queryParts.join('&')}`;
+            window.open(finalURL, '_blank');
+        });
+    </script>
+</body>
+</html>
